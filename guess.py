@@ -6,8 +6,12 @@ secret=7
 counter=0
 #  Number guessing loop
 while True:
-    guess=int(input("Guess: "))
     counter=counter+1
+    try:
+        guess=int(input("Guess: "))
+    except ValueError:
+        print("Clue: You can only enter numbers, try again!")
+        continue
     if guess>secret:
         print("Lower")
     elif guess<secret:

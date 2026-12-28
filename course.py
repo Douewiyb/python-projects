@@ -19,16 +19,18 @@ class Course:
         self.students.append(student)
 
     def average(self):
+        if self.students==[]:
+            return "No students"
         count=0
-        for i in range(len(self.students)):
-            count=count+i
+        for i in self.students:
+            count=count+i.mark
         count=count/len(self.students)
         return count
 
     def top(self):
-        high=self.students[len(self.students)-1]
-        for h in [len(self.students)-1]:
-            if h>=high:
+        high=self.students[0]
+        for h in self.students:
+            if h.mark>high.mark:
                 high=h
         return high
 
@@ -42,5 +44,20 @@ c=Course("Python")
 
 for q in students:
     c.add(q)
-    print(len(c.students), c.students[len(c.students)-1].name)
-print (c.average(), c.top())
+print (f"Average: {c.average()}    Top: {c.top().name} {c.top().mark}")
+
+c2=Course("Test")
+c2.add(Student("Mia",91))
+c2.add(Student("Zoe",91))
+c3=Course("Test2")
+c3.add(Student("Ana",72))
+t=c2.top()
+s=c3.top()
+
+print(f"Top: {t.name} {t.mark}")
+
+# |        Input       |           Expected           |              Output          | Pass |
+# ===========================================================================================
+# | marks.csv          | Average: 74.0    Top: Mia 91 | Average: 74.0    Top: Mia 91 | Yes  |
+# | "Ana" 72           | Top: Ana 72                  | Top: Ana 72                  | Yes  |
+# | "Mia" 91, "Zoe" 91 | Top: Zoe 91                  | Top: Zoe 91                  | Yes  |

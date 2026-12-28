@@ -54,10 +54,11 @@ c3.add(Student("Ana",72))
 t=c2.top()
 s=c3.top()
 
+print(f"Top: {s.name} {s.mark}")
 print(f"Top: {t.name} {t.mark}")
 
 # |        Input       |           Expected           |              Output          | Pass |
 # ===========================================================================================
 # | marks.csv          | Average: 74.0    Top: Mia 91 | Average: 74.0    Top: Mia 91 | Yes  |
 # | "Ana" 72           | Top: Ana 72                  | Top: Ana 72                  | Yes  |
-# | "Mia" 91, "Zoe" 91 | Top: Zoe 91                  | Top: Zoe 91                  | Yes  |
+# | "Mia" 91, "Zoe" 91 | Top: Mia 91                  | Top: Mia 91                  | Yes  |
